@@ -3059,11 +3059,11 @@
 
       replayState.loading = true;
       if (loadBtn) loadBtn.disabled = true;
-      setReplayStatus('Loading last 6 hours of track history...');
+      setReplayStatus('Loading last 40 hours of track history...');
 
       try {
         replayState.liveMeta = snapshotLiveAircraftMeta();
-        const startTime = Date.now() - (6 * 60 * 60 * 1000);
+        const startTime = Date.now() - (40 * 60 * 60 * 1000);
         const response = await fetch(`/api/tracks/all?start=${startTime}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 

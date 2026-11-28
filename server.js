@@ -61,7 +61,7 @@ function getDiscordRedirectUri(req) {
 
 // ============ 共用變數 ============
 const aircrafts = new Map();
-const RETENTION_MS = 12 * 60 * 60 * 1000;
+const RETENTION_MS = 40 * 60 * 60 * 1000;
 const FLIGHT_SESSION_RETENTION_MS = 2 * 24 * 60 * 60 * 1000;
 const DEFAULT_REPLAY_WINDOW_MS = 6 * 60 * 60 * 1000;
 const MAX_REPLAY_POINTS_PER_AIRCRAFT = 720;
