@@ -61,7 +61,7 @@ function getDiscordRedirectUri(req) {
 
 // ============ 共用變數 ============
 const aircrafts = new Map();
-const RETENTION_MS = 40 * 60 * 60 * 1000;
+const RETENTION_MS = 12 * 60 * 60 * 1000;
 const FLIGHT_SESSION_RETENTION_MS = 2 * 24 * 60 * 60 * 1000;
 const DEFAULT_REPLAY_WINDOW_MS = 6 * 60 * 60 * 1000;
 const MAX_REPLAY_POINTS_PER_AIRCRAFT = 720;
@@ -2249,11 +2249,22 @@ app.get('/api/flights/airports/geofs/:geofsUserId', (req, res) =>
 // 單次飛行詳情（長期資料只保存摘要；舊 session ID 仍可查短期詳細資料）
 app.get('/api/flights/:sessionId', async (req, res) => {
   try {
-    const flight =
-      await FlightHistory.findById(req.params.sessionId).lean() ||
-      await FlightSession.findById(req.params.sessionId).lean();
-    if (!flight) return res.status(404).json({ error: 'not found' });
-    res.json(sanitizeFlightHistoryRecord(flight));
+    const history = await FlightHistory.findById(req.params.sessionId).lean();
+    if (history) {
+      // 歷史摘要不含軌跡，從對應的 FlightSession 帶入簡化軌跡與到期時間
+      const session = history.sessionId
+        ? await FlightSession.findById(history.sessionId).select('trackSnapshot expiresAt').lean()
+        : null;
+      const record = sanitizeFlightHistoryRecord(history);
+      record.trackSnapshot = session?.trackSnapshot || null;
+      record.trackExpiresAt = session?.expiresAt || null;
+      return res.json(record);
+    }
+    const session = await FlightSession.findById(req.params.sessionId).lean();
+    if (!session) return res.status(404).json({ error: 'not found' });
+    const record = sanitizeFlightHistoryRecord(session);
+    record.trackExpiresAt = session.expiresAt || null;
+    res.json(record);
   } catch { res.status(500).json({ error: 'server error' }); }
 });
 

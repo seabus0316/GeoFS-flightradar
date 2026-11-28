@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
   :root {
     --bg:       #080d12;
@@ -210,6 +212,20 @@
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: rgba(0,255,133,0.2); border-radius: 3px; }
+  /* ── Simplified track (trackSnapshot) ── */
+  .track-note {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-top: 8px; padding: 10px 14px; border-radius: 8px;
+    background: rgba(251, 191, 36, 0.06); border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  .track-note-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .track-note-expiry { font-family: var(--mono); font-size: 13px; color: #fbbf24; }
+  .track-note-expired { background: rgba(248, 113, 113, 0.06); border-color: rgba(248, 113, 113, 0.35); }
+  .track-note-expired .track-note-expiry { color: var(--red); }
+  #trackMap {
+    margin-top: 10px; height: 260px; border-radius: 8px;
+    border: 1px solid var(--border); overflow: hidden; background: #0a1220;
+  }
 </style>
 </head>
 <body>
@@ -421,17 +437,70 @@
           <div class="modal-field"><label>Max Altitude</label><value>${fmtAlt(f.maxAlt)}</value></div>
           <div class="modal-field"><label>Max Speed</label><value>${f.maxSpeed ? f.maxSpeed + ' kts' : '—'}</value></div>
         </div>
-        <div style="margin-top:8px;padding:10px 14px;background:rgba(0,255,133,0.05);border-radius:8px;border:1px solid var(--border)">
-          <span style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase">Storage</span>
-          <span style="font-family:var(--mono);font-size:14px;margin-left:10px">summary only</span>
-        </div>`;
+        <div id="trackBox"></div>`;
+      renderTrack(f);
     } catch(e) {
       body.innerHTML = '<div class="placeholder"><i class="fa-solid fa-circle-exclamation"></i>Failed to load details.</div>';
     }
   }
 
+  // ── Simplified Track (max 40 points, expires 2 days after flight end) ──
+  let trackMap = null;
+  function destroyTrackMap() {
+    if (trackMap) { trackMap.remove(); trackMap = null; }
+  }
+
+  function renderTrack(f) {
+    const box = document.getElementById('trackBox');
+    destroyTrackMap();
+    const pts = (f.trackSnapshot || []).filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lon));
+
+    if (pts.length < 2) {
+      box.innerHTML = `
+        <div class="track-note track-note-expired">
+          <span class="track-note-label">Simplified track</span>
+          <span class="track-note-expiry"><i class="fa-solid fa-clock"></i> Not available. Simplified tracks expire 2 days after the flight ends.</span>
+        </div>`;
+      return;
+    }
+
+    const expiry = f.trackExpiresAt
+      ? `Expires ${fmtDate(new Date(f.trackExpiresAt).getTime())}`
+      : 'Expires 2 days after the flight ends';
+    box.innerHTML = `
+      <div class="track-note">
+        <span class="track-note-label">Simplified track · ${pts.length} points</span>
+        <span class="track-note-expiry"><i class="fa-solid fa-clock"></i> ${expiry}. Simplified tracks are deleted 2 days after the flight ends.</span>
+      </div>
+      <div id="trackMap"></div>`;
+
+    if (typeof L === 'undefined') return;
+
+    const latlngs = pts.map(p => [p.lat, p.lon]);
+    trackMap = L.map('trackMap', { zoomControl: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(trackMap);
+
+    const line = L.polyline(latlngs, { color: '#00ff85', weight: 3, opacity: 0.9 }).addTo(trackMap);
+    L.circleMarker(latlngs[0], { radius: 5, color: '#00ff85', fillColor: '#00ff85', fillOpacity: 1 })
+      .bindTooltip('Takeoff ' + fmtDate(pts[0].ts)).addTo(trackMap);
+    L.circleMarker(latlngs[latlngs.length - 1], { radius: 5, color: '#f87171', fillColor: '#f87171', fillOpacity: 1 })
+      .bindTooltip('Landing ' + fmtDate(pts[pts.length - 1].ts)).addTo(trackMap);
+
+    // modal animates in; resize after layout settles, then fit the route
+    const map = trackMap;
+    setTimeout(() => {
+      if (trackMap !== map) return;
+      map.invalidateSize();
+      map.fitBounds(line.getBounds(), { padding: [20, 20] });
+    }, 250);
+  }
+
   function closeModal(e) {
     if (e && e.target !== document.getElementById('modalOverlay')) return;
+    destroyTrackMap();
     document.getElementById('modalOverlay').classList.remove('open');
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modalOverlay').classList.remove('open'); });

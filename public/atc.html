@@ -2734,8 +2734,8 @@
     // 從後端載入歷史軌跡
     async function loadHistoryFromBackend(aircraftId) {
       try {
-        // 設定要載入的時間範圍（例如：最近 6 小時）
-        const hoursBack = 6;
+        // 設定要載入的時間範圍（例如：最近 12 小時）
+        const hoursBack = 12;
         const startTime = Date.now() - (hoursBack * 60 * 60 * 1000);
 
         const response = await fetch(`/api/tracks/${aircraftId}?start=${startTime}`);
