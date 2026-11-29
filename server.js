@@ -247,7 +247,25 @@ app.use((req, res, next) => {
   if (req.method === 'OPTIONS') return res.sendStatus(204);
   next();
 });
+require('dotenv').config();
+const AIRTIME_URL = 'https://smile-code-test.duckdns.org/airtime/api/v1/estimate';
 
+app.post('/api/airtime/estimate', express.json(), async (req, res) => {
+  try {
+    const upstream = await fetch(AIRTIME_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-API-Key': process.env.AIRTIME_API_KEY // 依 API 文件改成正確的 header 名稱
+      },
+      body: JSON.stringify(req.body),
+      signal: AbortSignal.timeout(8000)
+    });
+    res.status(upstream.status).type('json').send(await upstream.text());
+  } catch (err) {
+    res.status(502).json({ error: 'airtime upstream failed' });
+  }
+});
 // ============ Schemas ============
 
 const photoSchema = new mongoose.Schema({

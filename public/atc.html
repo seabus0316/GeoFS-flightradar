@@ -3915,6 +3915,66 @@
       return R * c;
     }
 
+    // ── Airtime estimate (server proxy → smile-code-test airtime API) ──
+    // The browser never sees the API key: requests go to our own /api/airtime/estimate,
+    // which attaches the key from .env. Results are cached per callsign for 60s.
+    const AIRTIME_CACHE_TTL_MS = 60 * 1000;
+    const _airtimeCache = new Map(); // key -> { ts, pending, remainingSec }
+
+    function _airtimeKey(data) {
+      return String(data?.callsign || data?.flightNo || '');
+    }
+    function getAirtimeRemainingMs(data) {
+      const hit = _airtimeCache.get(_airtimeKey(data));
+      return hit && typeof hit.remainingSec === 'number' ? hit.remainingSec * 1000 : 0;
+    }
+    async function requestAirtimeEstimate(data, id) {
+      const key = _airtimeKey(data);
+      if (!key || !data.takeoffTime) return;
+      const hit = _airtimeCache.get(key);
+      const now = Date.now();
+      if (hit && (hit.pending || now - hit.ts < AIRTIME_CACHE_TTL_MS)) return;
+
+      const entry = { ts: now, pending: true, remainingSec: hit ? hit.remainingSec : null };
+      _airtimeCache.set(key, entry);
+
+      try {
+        const fp = calculateFlightProgress(data, airportsData);
+        const res = await fetch('/api/airtime/estimate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            callsign: data.callsign || null,
+            aircraftType: data.type || null,
+            lat: data.lat ?? null,
+            lon: data.lon ?? null,
+            altitudeFt: data.alt ?? null,
+            groundSpeedKt: getSpeedKnots(data.speed, data) ?? null,
+            distanceRemainingNm: fp.distRem || null,
+            departure: data.departure || null,
+            arrival: data.actualArrival || data.arrival || null
+          })
+        });
+        if (!res.ok) throw new Error(`Airtime API HTTP ${res.status}`);
+        const json = await res.json();
+        // Adjust this line to the real response shape of /airtime/api/v1/estimate
+        const minutes = Number(json.remainingMinutes);
+        entry.remainingSec = Number.isFinite(minutes) ? minutes * 60 : null;
+      } catch (e) {
+        console.warn('[Airtime] estimate failed:', e);
+      } finally {
+        entry.pending = false;
+        entry.ts = Date.now();
+      }
+
+      // Update only the Remaining cell if the panel still shows this aircraft
+      const p = document.getElementById('aircraftPanel');
+      const el = document.getElementById('airtimeRemaining');
+      if (el && p?.dataset.aircraftId === String(id)) {
+        el.textContent = entry.remainingSec != null ? formatFlightDuration(entry.remainingSec * 1000) : '—';
+      }
+    }
+
     // 格式化時間（小時:分鐘）
     function formatFlightDuration(ms) {
       if (!ms || ms < 0) return "00:00";
@@ -3996,7 +4056,7 @@
       }
 
       if (distRem > 0 && data.speed > 10) {
-        ete = (distRem / (getSpeedKnots(data.speed, data) || 0)) * 3600 * 1000; // 轉換為毫秒
+        ete = getAirtimeRemainingMs(data); // 來自 Airtime API（見 requestAirtimeEstimate）
       }
 
       return {
@@ -4192,6 +4252,7 @@
         if (isMobile) requestAnimationFrame(() => { p.style.transform = 'translateY(0)'; });
       }
       p.dataset.aircraftId = String(id);
+      requestAirtimeEstimate(data, id);
 
       // Shift right-side UI (e.g. #utcTime) via CSS class — desktop only.
       // See `body.aircraft-panel-open` rules in styles.css.
@@ -4394,7 +4455,7 @@
             <div style="text-align:right;">
               <div style="font-size:10px;color:#999;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Remaining</div>
               <div style="font-size:15px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;">
-                ${fp.ete > 0 ? formatFlightDuration(fp.ete) : '—'}</div>
+                <span id="airtimeRemaining">${fp.ete > 0 ? formatFlightDuration(fp.ete) : '—'}</span></div>
             </div>
           </div>
           <div style="position:relative;height:4px;background:#eee;border-radius:2px;margin:8px 0;">
