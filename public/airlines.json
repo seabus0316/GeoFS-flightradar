@@ -3699,5 +3699,59 @@
     "iata": "XP",
     "country": "United States",
     "logo": "https://cdn.corenexis.com/f/7rmRGt5q.png"
+  },
+    "EAA": {
+    "name": "European Atlantic Airlines",
+    "icao": "EAA",
+    "iata": "A1",
+    "country": "United Kingdom",
+    "logo": "https://media.discordapp.net/attachments/1431712169463906347/1495893167826796594/AA5AbUBoxUeS1Kk1rOaIRompU-aufmlhN1TmIWSKbs8V5EzayoVipg9EQxOlbTp8qkMUDt0ch4akWeZUjP9WXGfzIQnwMhU8Hmvdz_JIJcBmgdCS2p304C0KxEisflq6D5cUalVY-jNtXk_fGuSP61MOjW0dVpbRfg2gk0BFa9oE_PfRO6owAFpXlqK78DLqku03wdAEPjNG_IWlUI8m3RgIKiCapCm9_IJTcNl3w1280.png?ex=6afd6a53&is=6afc18d3&hm=c1f84fbd955fad53b2c664d45a684af617df90034d0b962473513ba6fccae68f&format=webp&quality=lossless"
+  },
+  "EAC": {
+    "name": "EAA Connect",
+    "icao": "EAC",
+    "iata": "EE",
+    "country": "United Kingdom"
+  },
+  "PYN": {
+    "name": "Air Pyrenees",
+    "icao": "PYN",
+    "iata": "PI",
+    "country": "Spain",
+    "logo": "https://media.discordapp.net/attachments/1431712169463906347/1498754542265831487/assets2Ftask_01k7t12kdtef6v8mys4exmxnq92F1760736489_img_0.png?ex=6afd4730&is=6afbf5b0&hm=1af30852186d168170d5214e78ede5ea7d3721ee021e8dd7a4cd5a9aa0d5ba9d&format=webp&quality=lossless"
+  },
+  "CLH": {
+    "name": "Lingxiao Airlines",
+    "icao": "CLH",
+    "iata": "XH",
+    "country": "China",
+    "logo": "https://s3.bmp.ovh/2026/11/20/GMPYXBcN.png"
+  },
+  "EXO": {
+    "name": "ExoWorld Airways",
+    "icao": "EXO",
+    "iata": "EA",
+    "country": "South Africa",
+    "logo": "https://images.kiwi.com/airlines/64/EA.png"
+  },
+  "EXA": {
+    "name": "ExoWorld Airways",
+    "icao": "EXA",
+    "iata": "XW",
+    "country": "South Africa"
+  },
+  "HRW": {
+    "name": "Heathrow Air",
+    "icao": "HRW",
+    "iata": "HW",
+    "country": "United Kingdom",
+    "logo": "https://i.ibb.co/wrSqVvzg/airline-logo.png"
+  },
+  "MYK": {
+    "name": "MÃ¿ke Air",
+    "icao": "MYK",
+    "iata": "MA",
+    "country": "Germany",
+    "logo": "https://cdn.discordapp.com/icons/1221010484942213170/bf2e7f5319db75043676e1ec1ba8a620.webp?size=1024"
   }
 }

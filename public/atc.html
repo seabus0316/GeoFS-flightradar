@@ -3971,8 +3971,17 @@
       const p = document.getElementById('aircraftPanel');
       const el = document.getElementById('airtimeRemaining');
       if (el && p?.dataset.aircraftId === String(id)) {
-        el.textContent = entry.remainingSec != null ? formatFlightDuration(entry.remainingSec * 1000) : '—';
+        const fp2 = calculateFlightProgress(data, airportsData);
+        el.innerHTML = formatRemainingHtml(fp2.ete, fp2.eteSource);
       }
+    }
+
+    // Remaining-time display: API value shown as-is; fallback marked "(est.)"
+    function formatRemainingHtml(ms, source) {
+      if (!ms || ms <= 0) return '—';
+      const t = formatFlightDuration(ms);
+      if (source === 'api') return t;
+      return `${t} <span title="Fallback estimate: remaining distance ÷ groundspeed" style="font-size:10px;color:#999;font-weight:500;margin-left:3px;">(est.)</span>`;
     }
 
     // 格式化時間（小時:分鐘）
@@ -3999,6 +4008,7 @@
       let distRem = 0;
       let elapsedTime = 0;
       let ete = 0;
+      let eteSource = null; // 'api' | 'estimate'
 
       // 1. 先嘗試從主要資料庫 (airports) 搜尋
       let depAirport = airports.find(a =>
@@ -4055,8 +4065,13 @@
         elapsedTime = now - new Date(data.takeoffTime).getTime();
       }
 
-      if (distRem > 0 && data.speed > 10) {
-        ete = getAirtimeRemainingMs(data); // 來自 Airtime API（見 requestAirtimeEstimate）
+      {  // ETE: Airtime API first, then fallback estimate
+        const apiMs = getAirtimeRemainingMs(data);
+        const fallbackMs = (distRem > 0 && data.speed > 10)
+          ? (distRem / (getSpeedKnots(data.speed, data) || 0)) * 3600 * 1000
+          : 0;
+        if (apiMs > 0) { ete = apiMs; eteSource = 'api'; }
+        else if (fallbackMs > 0) { ete = fallbackMs; eteSource = 'estimate'; }
       }
 
       return {
@@ -4065,6 +4080,7 @@
         distFlown: Math.round(distFlown),
         distRem: Math.round(distRem),
         elapsedTime,
+        eteSource,
         ete,
         depAirport,
         arrAirport
@@ -4455,7 +4471,7 @@
             <div style="text-align:right;">
               <div style="font-size:10px;color:#999;text-transform:uppercase;font-weight:600;margin-bottom:2px;">Remaining</div>
               <div style="font-size:15px;font-weight:700;color:#111;font-variant-numeric:tabular-nums;">
-                <span id="airtimeRemaining">${fp.ete > 0 ? formatFlightDuration(fp.ete) : '—'}</span></div>
+                <span id="airtimeRemaining">${formatRemainingHtml(fp.ete, fp.eteSource)}</span></div>
             </div>
           </div>
           <div style="position:relative;height:4px;background:#eee;border-radius:2px;margin:8px 0;">

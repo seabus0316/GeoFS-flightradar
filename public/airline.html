@@ -77,6 +77,7 @@
     .field label .req { color: var(--red); font-size: 0.9em; }
     .field input { background: var(--bg); border: 1px solid rgba(240,165,0,0.2); border-radius: 4px; padding: 10px 12px; color: var(--text); font-family: var(--sans); font-size: 1rem; font-weight: 400; letter-spacing: 0.03em; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
     .field input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(240,165,0,0.1); }
+    .field input.airport-code { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,76,76,0.12); }
     .field input::placeholder { color: var(--muted); font-size: 0.9rem; }
     .field.row { flex-direction: row; gap: 10px; }
     .field.row .sub { flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -225,11 +226,11 @@
         <div class="field row">
           <div class="sub">
             <label>ICAO Code <span class="req">*</span></label>
-            <input id="icao" type="text" placeholder="BRU" maxlength="4" oninput="this.value=this.value.toUpperCase(); update()">
+            <input id="icao" type="text" placeholder="BRU" maxlength="4" oninput="this.value=this.value.toUpperCase(); monitorAirportCode('icao'); update()">
           </div>
           <div class="sub">
             <label>IATA Code <span class="req">*</span></label>
-            <input id="iata" type="text" placeholder="B2" maxlength="3" oninput="this.value=this.value.toUpperCase(); update()">
+            <input id="iata" type="text" placeholder="B2" maxlength="3" oninput="this.value=this.value.toUpperCase(); monitorAirportCode('iata'); update()">
           </div>
         </div>
         <div class="field">
@@ -293,6 +294,93 @@
   const $ = id => document.getElementById(id);
   let currentUser = null;
   let airlinesRegistry = null;
+  const AIRPORTS_DATABASE_URL = 'https://raw.githubusercontent.com/mwgg/Airports/refs/heads/master/airports.json';
+  const AIRPORT_CODE_LENGTHS = { icao: 4, iata: 3 };
+  let airportCodeSets = null;
+  let airportCodeSetsPromise = null;
+
+  async function loadAirportCodeSets() {
+    if (airportCodeSets) return airportCodeSets;
+    if (airportCodeSetsPromise) return airportCodeSetsPromise;
+
+    airportCodeSetsPromise = fetch(AIRPORTS_DATABASE_URL)
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to load airport database');
+        return res.json();
+      })
+      .then(airports => {
+        const icao = new Set();
+        const iata = new Set();
+        Object.entries(airports || {}).forEach(([icaoCode, airport]) => {
+          const normalizedIcao = String(icaoCode || '').trim().toUpperCase();
+          const normalizedIata = String(airport?.iata || '').trim().toUpperCase();
+          if (normalizedIcao) icao.add(normalizedIcao);
+          if (normalizedIata) iata.add(normalizedIata);
+        });
+        airportCodeSets = { icao, iata };
+        return airportCodeSets;
+      })
+      .catch(err => {
+        airportCodeSetsPromise = null;
+        throw err;
+      });
+
+    return airportCodeSetsPromise;
+  }
+
+  function setAirportCodeError(field, isAirportCode) {
+    const input = $(field);
+    input.classList.toggle('airport-code', isAirportCode);
+    input.setAttribute('aria-invalid', String(isAirportCode));
+  }
+
+  async function checkAirportCode(field, code) {
+    const expectedLength = AIRPORT_CODE_LENGTHS[field];
+    if (!expectedLength || code.length !== expectedLength) return false;
+    const airportCodes = await loadAirportCodeSets();
+    return airportCodes[field].has(code);
+  }
+
+  async function monitorAirportCode(field) {
+    const input = $(field);
+    const code = input.value.trim().toUpperCase();
+    if (code.length !== AIRPORT_CODE_LENGTHS[field]) {
+      setAirportCodeError(field, false);
+      return;
+    }
+
+    try {
+      const isAirportCode = await checkAirportCode(field, code);
+      if (input.value.trim().toUpperCase() !== code) return;
+      setAirportCodeError(field, isAirportCode);
+      if (isAirportCode) {
+        toast(`${field.toUpperCase()} code ${code} is an airport code. Airport codes cannot be submitted to the airline registry.`, 'error');
+      }
+    } catch (err) {
+      if (input.value.trim().toUpperCase() === code) setAirportCodeError(field, false);
+      console.warn('Airport code check failed:', err);
+    }
+  }
+
+  async function validateAirportCodesBeforeSubmit(icao, iata) {
+    const fields = [{ field: 'icao', code: icao }, { field: 'iata', code: iata }];
+
+    try {
+      for (const { field, code } of fields) {
+        const isAirportCode = await checkAirportCode(field, code);
+        setAirportCodeError(field, isAirportCode);
+        if (isAirportCode) {
+          toast(`${field.toUpperCase()} code ${code} is an airport code. THIS PAGE IS FUXING USED TO UPLOAD AIRLINES NOT AIRPORT AND I TOLD Y'ALL MANY TIMES ALREADY (or if it's really an airline code, dm seabus0316 on discord)`, 'error');
+          return false;
+        }
+      }
+      return true;
+    } catch (err) {
+      toast('Unable to verify airport codes. Please try again; no data was sent.', 'error');
+      console.warn('Airport code check failed before submission:', err);
+      return false;
+    }
+  }
 
   function syncSubmitState() {
     const btn = $('submitBtn');
@@ -459,6 +547,8 @@
     const logo = $('logo').value.trim();
     if (!icao || !iata || !name || !country) { toast('Fill in all required fields', 'error'); return; }
 
+    if (!await validateAirportCodesBeforeSubmit(icao, iata)) return;
+
     try {
       const duplicate = await findExistingAirline({ icao, iata, name });
       if (duplicate) {
@@ -517,6 +607,7 @@
   }
 
   document.addEventListener('keydown', e => { if ((e.ctrlKey||e.metaKey) && e.key==='Enter') submit(); });
+  loadAirportCodeSets().catch(err => console.warn('Airport database preload failed:', err));
   checkAuth();
   if (location.search.includes('discord_linked=1')) {
     toast('Discord login connected. Airline registry submissions are now enabled.', 'success');
