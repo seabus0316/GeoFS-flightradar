@@ -354,7 +354,7 @@
       if (input.value.trim().toUpperCase() !== code) return;
       setAirportCodeError(field, isAirportCode);
       if (isAirportCode) {
-        toast(`${field.toUpperCase()} code ${code} is an airport code. Airport codes cannot be submitted to the airline registry.`, 'error');
+        toast(`${field.toUpperCase()} code ${code} is an airport code. \nTHIS PAGE IS FUXING USED TO UPLOAD AIRLINES NOT AIRPORT AND I TOLD Y'ALL MANY TIMES ALREADY (or if it's really an airline code, dm seabus0316 on discord)`, 'error');
       }
     } catch (err) {
       if (input.value.trim().toUpperCase() === code) setAirportCodeError(field, false);
@@ -370,7 +370,7 @@
         const isAirportCode = await checkAirportCode(field, code);
         setAirportCodeError(field, isAirportCode);
         if (isAirportCode) {
-          toast(`${field.toUpperCase()} code ${code} is an airport code. THIS PAGE IS FUXING USED TO UPLOAD AIRLINES NOT AIRPORT AND I TOLD Y'ALL MANY TIMES ALREADY (or if it's really an airline code, dm seabus0316 on discord)`, 'error');
+          toast(`${field.toUpperCase()} code ${code} is an airport code. \nTHIS PAGE IS FUXING USED TO UPLOAD AIRLINES NOT AIRPORT AND I TOLD Y'ALL MANY TIMES ALREADY (or if it's really an airline code, dm seabus0316 on discord)`, 'error');
           return false;
         }
       }
