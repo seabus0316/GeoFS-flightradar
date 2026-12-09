@@ -430,7 +430,7 @@
     "name": "FlyJinnah",
     "icao": "FJL",
     "iata": "9P",
-    "logo": "https://images.kiwi.com/airlines/64/FJ.png",
+    "logo": "https://images.kiwi.com/airlines/64/9P.png",
     "country": "Pakistan"
   },
   "ABQ": {
@@ -1610,8 +1610,8 @@
     "name": "Avianca",
     "icao": "AVA",
     "iata": "AV",
-    "country": "United States",
-    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfYHuw4cTk8dIZFYxE0xxw0kawdBe2wvwiVYGIik7OHA&s"
+    "country": "Colombia",
+    "logo": "https://images.kiwi.com/airlines/64/AV.png"
   },
   "RPB": {
     "name": "Wingo",
@@ -1756,7 +1756,7 @@
   "ITY": {
     "name": "ITA Airways",
     "icao": "ITY",
-    "iata": "ITY",
+    "iata": "AZ",
     "country": "Italy",
     "logo": "https://images.kiwi.com/airlines/64/AZ.png"
   },
@@ -1886,7 +1886,7 @@
     "logo": "https://images.kiwi.com/airlines/64/TT.png"
   },
   "WIF": {
-    "name": "WiderÃ¸e",
+    "name": "Widerøe",
     "icao": "WIF",
     "iata": "WF",
     "country": "Norway",
@@ -3129,7 +3129,7 @@
     "icao": "FLN",
     "iata": "WV",
     "country": "Namibia",
-    "logo": " https://latin-red-ddv2zcft.edgeone.dev/395495839_653817613563638_8026848346913386232_n.jpg"
+    "logo": "https://latin-red-ddv2zcft.edgeone.dev/395495839_653817613563638_8026848346913386232_n.jpg"
   },
   "C6": {
     "name": "My Freighter",
@@ -3220,7 +3220,7 @@
     "icao": "ABT",
     "iata": "PL",
     "country": "Benin",
-    "logo": " https://innovative-gold-dwfxhzyg.edgeone.dev/Untitled%20-%2024%20June%202026%20at%2010.18.29.png"
+    "logo": "https://innovative-gold-dwfxhzyg.edgeone.dev/Untitled%20-%2024%20June%202026%20at%2010.18.29.png"
   },
   "LAZ": {
     "name": "Liz Aviation",
@@ -3541,8 +3541,8 @@
     "name": "Aegean Airlines",
     "icao": "AEE",
     "iata": "A3",
-    "country": "Greeece",
-    "logo": "https://www.google.com/imgres?q=aegean%20airlines%20logo&imgurl=https%3A%2F%2Fassets.stickpng.com%2Fimages%2F668e4ee9847a2841c9ada7ea.png&imgrefurl=https%3A%2F%2Fwww.stickpng.com%2Fimg%2Ficons-logos-emojis%2Finternational-airlines%2Faegean-airlines-icon-logo&docid=X5b-t3IgD13dXM&tbnid=JcaPWeHbGoxQyM&vet=12ahUKEwjr08fd6LmUAxV_mokEHXLWM-kQnPAOegQIFxAB..i&w=1184&h=1424&hcb=2&ved=2ahUKEwjr08fd6LmUAxV_mokEHXLWM-kQnPAOegQIFxAB"
+    "country": "Greece",
+    "logo": "https://images.kiwi.com/airlines/64/A3.png"
   },
   "KZU": {
     "name": "ULS Airlines cargo",
@@ -3555,7 +3555,7 @@
   "CCM": {
     "name": "Air Corsica",
     "icao": "CCM",
-    "iata": "XC",
+    "iata": "XK",
     "country": "France",
     "logo": "https://images.kiwi.com/airlines/64/XK.png"
   },
@@ -3753,5 +3753,320 @@
     "iata": "MA",
     "country": "Germany",
     "logo": "https://cdn.discordapp.com/icons/1221010484942213170/bf2e7f5319db75043676e1ec1ba8a620.webp?size=1024"
+  },
+  "VOZ": {
+    "name": "Virgin Australia",
+    "icao": "VOZ",
+    "iata": "VA",
+    "country": "Australia",
+    "logo": "https://images.kiwi.com/airlines/64/VA.png"
+  },
+  "RXA": {
+    "name": "Rex Airlines",
+    "icao": "RXA",
+    "iata": "ZL",
+    "country": "Australia",
+    "logo": "https://images.kiwi.com/airlines/64/ZL.png"
+  },
+  "APJ": {
+    "name": "Peach Aviation",
+    "icao": "APJ",
+    "iata": "MM",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/MM.png"
+  },
+  "JJP": {
+    "name": "Jetstar Japan",
+    "icao": "JJP",
+    "iata": "GK",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/GK.png"
+  },
+  "SKY": {
+    "name": "Skymark Airlines",
+    "icao": "SKY",
+    "iata": "BC",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/BC.png"
+  },
+  "ZIP": {
+    "name": "ZIPAIR Tokyo",
+    "icao": "ZIP",
+    "iata": "ZG",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/ZG.png"
+  },
+  "SNJ": {
+    "name": "Solaseed Air",
+    "icao": "SNJ",
+    "iata": "6J",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/6J.png"
+  },
+  "SFJ": {
+    "name": "StarFlyer",
+    "icao": "SFJ",
+    "iata": "7G",
+    "country": "Japan",
+    "logo": "https://images.kiwi.com/airlines/64/7G.png"
+  },
+  "JNA": {
+    "name": "Jin Air",
+    "icao": "JNA",
+    "iata": "LJ",
+    "country": "South Korea",
+    "logo": "https://images.kiwi.com/airlines/64/LJ.png"
+  },
+  "TWB": {
+    "name": "T'way Air",
+    "icao": "TWB",
+    "iata": "TW",
+    "country": "South Korea",
+    "logo": "https://images.kiwi.com/airlines/64/TW.png"
+  },
+  "JJA": {
+    "name": "Jeju Air",
+    "icao": "JJA",
+    "iata": "7C",
+    "country": "South Korea",
+    "logo": "https://images.kiwi.com/airlines/64/7C.png"
+  },
+  "CRK": {
+    "name": "Hong Kong Airlines",
+    "icao": "CRK",
+    "iata": "HX",
+    "country": "Hong Kong",
+    "logo": "https://images.kiwi.com/airlines/64/HX.png"
+  },
+  "HGB": {
+    "name": "Greater Bay Airlines",
+    "icao": "HGB",
+    "iata": "HB",
+    "country": "Hong Kong",
+    "logo": "https://images.kiwi.com/airlines/64/HB.png"
+  },
+  "BBC": {
+    "name": "Biman Bangladesh Airlines",
+    "icao": "BBC",
+    "iata": "BG",
+    "country": "Bangladesh",
+    "logo": "https://images.kiwi.com/airlines/64/BG.png"
+  },
+  "UBG": {
+    "name": "US-Bangla Airlines",
+    "icao": "UBG",
+    "iata": "BS",
+    "country": "Bangladesh",
+    "logo": "https://images.kiwi.com/airlines/64/BS.png"
+  },
+  "CTV": {
+    "name": "Citilink",
+    "icao": "CTV",
+    "iata": "QG",
+    "country": "Indonesia",
+    "logo": "https://images.kiwi.com/airlines/64/QG.png"
+  },
+  "AWQ": {
+    "name": "Indonesia AirAsia",
+    "icao": "AWQ",
+    "iata": "QZ",
+    "country": "Indonesia",
+    "logo": "https://images.kiwi.com/airlines/64/QZ.png"
+  },
+  "POE": {
+    "name": "Porter Airlines",
+    "icao": "POE",
+    "iata": "PD",
+    "country": "Canada",
+    "logo": "https://images.kiwi.com/airlines/64/PD.png"
+  },
+  "FLE": {
+    "name": "Flair Airlines",
+    "icao": "FLE",
+    "iata": "F8",
+    "country": "Canada",
+    "logo": "https://images.kiwi.com/airlines/64/F8.png"
+  },
+  "MXY": {
+    "name": "Breeze Airways",
+    "icao": "MXY",
+    "iata": "MX",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/MX.png"
+  },
+  "VXP": {
+    "name": "Avelo Airlines",
+    "icao": "VXP",
+    "iata": "XP",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/XP.png"
+  },
+  "VOI": {
+    "name": "Volaris",
+    "icao": "VOI",
+    "iata": "Y4",
+    "country": "Mexico",
+    "logo": "https://images.kiwi.com/airlines/64/Y4.png"
+  },
+  "VIV": {
+    "name": "Viva Aerobus",
+    "icao": "VIV",
+    "iata": "VB",
+    "country": "Mexico",
+    "logo": "https://images.kiwi.com/airlines/64/VB.png"
+  },
+  "RPA": {
+    "name": "Republic Airways",
+    "icao": "RPA",
+    "iata": "YX",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/YX.png"
+  },
+  "ENY": {
+    "name": "Envoy Air",
+    "icao": "ENY",
+    "iata": "MQ",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/MQ.png"
+  },
+  "EDV": {
+    "name": "Endeavor Air",
+    "icao": "EDV",
+    "iata": "9E",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/9E.png"
+  },
+  "JIA": {
+    "name": "PSA Airlines",
+    "icao": "JIA",
+    "iata": "OH",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/OH.png"
+  },
+  "QXE": {
+    "name": "Horizon Air",
+    "icao": "QXE",
+    "iata": "QX",
+    "country": "United States",
+    "logo": "https://images.kiwi.com/airlines/64/QX.png"
+  },
+  "CTN": {
+    "name": "Croatia Airlines",
+    "icao": "CTN",
+    "iata": "OU",
+    "country": "Croatia",
+    "logo": "https://images.kiwi.com/airlines/64/OU.png"
+  },
+  "TOM": {
+    "name": "TUI Airways",
+    "icao": "TOM",
+    "iata": "BY",
+    "country": "United Kingdom",
+    "logo": "https://images.kiwi.com/airlines/64/BY.png"
+  },
+  "JAF": {
+    "name": "TUI fly Belgium",
+    "icao": "JAF",
+    "iata": "TB",
+    "country": "Belgium",
+    "logo": "https://images.kiwi.com/airlines/64/TB.png"
+  },
+  "EJU": {
+    "name": "easyJet Europe",
+    "icao": "EJU",
+    "iata": "EC",
+    "country": "Austria",
+    "logo": "https://images.kiwi.com/airlines/64/EC.png"
+  },
+  "EZS": {
+    "name": "easyJet Switzerland",
+    "icao": "EZS",
+    "iata": "DS",
+    "country": "Switzerland",
+    "logo": "https://images.kiwi.com/airlines/64/DS.png"
+  },
+  "OAL": {
+    "name": "Olympic Air",
+    "icao": "OAL",
+    "iata": "OA",
+    "country": "Greece",
+    "logo": "https://images.kiwi.com/airlines/64/OA.png"
+  },
+  "SEH": {
+    "name": "SKY express",
+    "icao": "SEH",
+    "iata": "GQ",
+    "country": "Greece",
+    "logo": "https://images.kiwi.com/airlines/64/GQ.png"
+  },
+  "CAI": {
+    "name": "Corendon Airlines",
+    "icao": "CAI",
+    "iata": "XC",
+    "country": "Turkey",
+    "logo": "https://images.kiwi.com/airlines/64/XC.png"
+  },
+  "FHY": {
+    "name": "Freebird Airlines",
+    "icao": "FHY",
+    "iata": "FH",
+    "country": "Turkey",
+    "logo": "https://images.kiwi.com/airlines/64/FH.png"
+  },
+  "FAD": {
+    "name": "flyadeal",
+    "icao": "FAD",
+    "iata": "F3",
+    "country": "Saudi Arabia",
+    "logo": "https://images.kiwi.com/airlines/64/F3.png"
+  },
+  "WAZ": {
+    "name": "Wizz Air Abu Dhabi",
+    "icao": "WAZ",
+    "iata": "5W",
+    "country": "United Arab Emirates",
+    "logo": "https://images.kiwi.com/airlines/64/5W.png"
+  },
+  "LAN": {
+    "name": "LATAM Chile",
+    "icao": "LAN",
+    "iata": "LA",
+    "country": "Chile",
+    "logo": "https://images.kiwi.com/airlines/64/LA.png"
+  },
+  "LPE": {
+    "name": "LATAM Peru",
+    "icao": "LPE",
+    "iata": "LP",
+    "country": "Peru",
+    "logo": "https://images.kiwi.com/airlines/64/LP.png"
+  },
+  "ARE": {
+    "name": "LATAM Colombia",
+    "icao": "ARE",
+    "iata": "4C",
+    "country": "Colombia",
+    "logo": "https://images.kiwi.com/airlines/64/4C.png"
+  },
+  "JAT": {
+    "name": "JetSMART",
+    "icao": "JAT",
+    "iata": "JA",
+    "country": "Chile",
+    "logo": "https://images.kiwi.com/airlines/64/JA.png"
+  },
+  "BOV": {
+    "name": "Boliviana de Aviación",
+    "icao": "BOV",
+    "iata": "OB",
+    "country": "Bolivia",
+    "logo": "https://images.kiwi.com/airlines/64/OB.png"
+  },
+  "CUB": {
+    "name": "Cubana de Aviación",
+    "icao": "CUB",
+    "iata": "CU",
+    "country": "Cuba",
+    "logo": "https://images.kiwi.com/airlines/64/CU.png"
   }
 }
