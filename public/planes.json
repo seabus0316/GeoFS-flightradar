@@ -132,5 +132,6 @@
   { "model": "Bombardier Challenger 650", "icon": "learjet.svg" },
   { "model": "Airbus A220-300", "icon": "a320.svg" },
   { "model": "AgustaWestland AW609", "icon": "aw609.svg" },
-  { "model": "International Space Station", "icon": "ISS.svg" }
+  { "model": "International Space Station", "icon": "ISS.svg" },
+  { "model": "ISS", "icon": "ISS.svg" }
 ]
