@@ -3753,5 +3753,12 @@
     "iata": "MA",
     "country": "Germany",
     "logo": "https://cdn.discordapp.com/icons/1221010484942213170/bf2e7f5319db75043676e1ec1ba8a620.webp?size=1024"
+  },
+    "ISS": {
+    "name": "International Space Station",
+    "icao": "ISS",
+    "iata": "ISS",
+    "country": "NASA",
+    "logo": "https://i.ibb.co/LdCDDQtq/image.png"
   }
 }
