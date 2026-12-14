@@ -3596,7 +3596,8 @@
 
     // 飛行狀態預測函數 - 新邏輯
     function predictFlightStatus(data, prev) {
-      const altAGL = data.alt || 0; // 假設 alt 已經是 AGL (Above Ground Level)
+      const altAGL = (Number.isFinite(data.altAGL) ? data.altAGL : data.alt) || 0; // 離地高度：只用於地面/降落判斷
+      const altMSL = data.alt || 0; // 海拔：用於巡航判斷
       const speed = getSpeedKnots(data.speed, data) || 0;
       const prevStatus = prev?.flightStatus?.status || null;
 
@@ -3630,8 +3631,8 @@
       const hasFlightPlan = data.flightPlan && data.flightPlan.length > 0;
       const isCruising =
         speed > 140 &&
-        ((altAGL > 8000 && isStableVSpeed) ||
-          (prevStatus === 'cruising' && altAGL > 6000 && Math.abs(vspeed) < 800));
+        ((altMSL > 8000 && isStableVSpeed) ||
+          (prevStatus === 'cruising' && altMSL > 6000 && Math.abs(vspeed) < 800));
 
       // 地面
       if (isOnGround) {
@@ -3671,6 +3672,14 @@
       // 1. 取得或建立飛機物件
       let isNew = false;
       const now = Date.now();
+
+      // 高度統一改用海拔 (MSL)：伺服器傳來的 alt 是離地高度 (AGL)，altMSL 才是海拔
+      // data.altAGL 保留離地高度，僅供地面/降落判斷使用；replay 沒有 altMSL，沿用原值
+      if (!options.replayMode && !data._altNormalized) {
+        data.altAGL = data.alt;
+        if (Number.isFinite(data.altMSL)) data.alt = data.altMSL;
+        data._altNormalized = true;
+      }
 
       if (!aircrafts.has(id)) {
         isNew = true;
