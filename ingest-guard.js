@@ -8,6 +8,7 @@ const BANNED_IPS = list(process.env.BANNED_IPS);
 const BANNED_USER_IDS = list(process.env.BANNED_USER_IDS);
 const MAX_AIRCRAFT_PER_IP = Number(process.env.MAX_AIRCRAFT_PER_IP) || 3;
 const MAX_MSGS_PER_SEC = Number(process.env.MAX_MSGS_PER_SEC) || 15;
+const MAX_TOTAL_AIRCRAFT = Number(process.env.MAX_TOTAL_AIRCRAFT) || 200;
 const ACTIVE_MS = 30 * 1000;
 
 const owners = new Map();  // aircraftId -> { ip, seen }
@@ -73,6 +74,13 @@ function allowPosition(p, headers, address, resolveId) {
         if (otherId !== id && o.ip === ip && now - o.seen < ACTIVE_MS) active++;
     }
     if (active >= MAX_AIRCRAFT_PER_IP) return no('too-many-aircraft');
+
+    // 全站上限：只擋新飛機，已在線上的不受影響
+    if (!owner || now - owner.seen >= ACTIVE_MS) {
+        let total = 0;
+        for (const o of owners.values()) if (now - o.seen < ACTIVE_MS) total++;
+        if (total >= MAX_TOTAL_AIRCRAFT) return no('server-full');
+    }
 
     owners.set(id, { ip, seen: now });
     return true;
