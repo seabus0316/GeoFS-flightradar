@@ -1009,8 +1009,6 @@ const ProfileApp = (() => {
         worldCopyJump: true,
         zoomControl: false
       }).setView([20, 0], 2);
-      const CARTO_API_KEY = 'cb1_2wz3_1_4744b07f84da5e0b912d77d7';
-
       state.tileLayer = L.tileLayer(
         `https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.{ext}`,
         {

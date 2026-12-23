@@ -5296,8 +5296,10 @@
       });
       window._pilotProfileMap = pmap;
 
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 18
+      L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.{ext}', {
+        maxZoom: 18,
+        attribution: '&copy; Stadia Maps, &copy; OpenMapTiles &copy; OpenStreetMap contributors',
+        ext: 'png'
       }).addTo(pmap);
 
       if (airports.length > 0) {
