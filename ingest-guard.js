@@ -9,6 +9,9 @@ const BANNED_USER_IDS = list(process.env.BANNED_USER_IDS);
 const MAX_AIRCRAFT_PER_IP = Number(process.env.MAX_AIRCRAFT_PER_IP) || 3;
 const MAX_MSGS_PER_SEC = Number(process.env.MAX_MSGS_PER_SEC) || 15;
 const MAX_TOTAL_AIRCRAFT = Number(process.env.MAX_TOTAL_AIRCRAFT) || 200;
+const ALLOWED_IPS = list(process.env.INGEST_ALLOWED_IPS);
+const API_KEYS = list(process.env.INGEST_API_KEYS);
+const TRUSTED_MAX_AIRCRAFT = Number(process.env.TRUSTED_MAX_AIRCRAFT) || 50;
 const ACTIVE_MS = 30 * 1000;
 
 const owners = new Map();  // aircraftId -> { ip, seen }
@@ -20,6 +23,10 @@ function clientIp(headers, fallback) {
     const fwd = String(headers['x-forwarded-for'] || '').split(',').pop().trim();
     return String(headers['x-real-ip'] || fwd || fallback || 'unknown');
 }
+
+// 白名單：指定 IP，或帶 X-Ingest-Key header
+const isTrusted = (ip, headers) =>
+    ALLOWED_IPS.has(ip) || API_KEYS.has(String(headers['x-ingest-key'] || ''));
 
 function reject(ip, reason, origin) {
     const key = ip + reason;
@@ -38,23 +45,24 @@ function allowPosition(p, headers, address, resolveId) {
     const ip = clientIp(headers, address);
     const origin = headers.origin;
     const no = (reason) => reject(ip, reason, origin);
+    const trusted = isTrusted(ip, headers);
 
     if (BANNED_IPS.has(ip)) return no('banned-ip');
-    if (STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return no('origin');
+    if (!trusted && STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return no('origin');
 
     const now = Date.now();
     let rate = rates.get(ip);
     if (!rate || now - rate.start >= 1000) rates.set(ip, rate = { start: now, count: 0 });
-    if (++rate.count > MAX_MSGS_PER_SEC) return no('rate');
+    if (++rate.count > (trusted ? TRUSTED_MAX_AIRCRAFT * 2 : MAX_MSGS_PER_SEC)) return no('rate');
 
     if (!p || typeof p !== 'object') return no('payload');
     if (!inRange(p.lat, -90, 90) || !inRange(p.lon, -180, 180)) return no('position');
-    if (p.alt !== undefined && !inRange(p.alt, -2000, 400000)) return no('altitude');
-    if (p.speed !== undefined && !inRange(p.speed, -100, 10000)) return no('speed');
+    if (p.alt != null && !inRange(p.alt, -2000, 400000)) return no('altitude');
+    if (p.speed != null && !inRange(p.speed, -100, 10000)) return no('speed');
 
     const userId = String(p.userId || '');
     if (userId && !/^\d{1,12}$/.test(userId)) return no('userId');
-    if (REQUIRE_USER_ID && !userId) return no('no-userId');
+    if (!trusted && REQUIRE_USER_ID && !userId) return no('no-userId');
     if (BANNED_USER_IDS.has(userId)) return no('banned-user');
 
     const limits = { id: 64, callsign: 16, type: 64, flightNo: 16, departure: 8, arrival: 8, takeoffTime: 32, squawk: 4, playerId: 64 };
@@ -67,22 +75,22 @@ function allowPosition(p, headers, address, resolveId) {
     if (!id) return no('no-id');
 
     const owner = owners.get(id);
-    if (owner && owner.ip !== ip && now - owner.seen < ACTIVE_MS) return no('id-taken');
+    if (id !== 'Unknown' && owner && owner.ip !== ip && now - owner.seen < ACTIVE_MS) return no('id-taken');
 
     let active = 0;
     for (const [otherId, o] of owners) {
         if (otherId !== id && o.ip === ip && now - o.seen < ACTIVE_MS) active++;
     }
-    if (active >= MAX_AIRCRAFT_PER_IP) return no('too-many-aircraft');
+    if (active >= (trusted ? TRUSTED_MAX_AIRCRAFT : MAX_AIRCRAFT_PER_IP)) return no('too-many-aircraft');
 
     // 全站上限：只擋新飛機，已在線上的不受影響
-    if (!owner || now - owner.seen >= ACTIVE_MS) {
+    if (!trusted && (!owner || now - owner.seen >= ACTIVE_MS)) {
         let total = 0;
-        for (const o of owners.values()) if (now - o.seen < ACTIVE_MS) total++;
+        for (const o of owners.values()) if (!o.trusted && now - o.seen < ACTIVE_MS) total++;
         if (total >= MAX_TOTAL_AIRCRAFT) return no('server-full');
     }
 
-    owners.set(id, { ip, seen: now });
+    owners.set(id, { ip, seen: now, trusted });
     return true;
 }
 
@@ -91,8 +99,8 @@ function allowControl(aircraftId, headers, address) {
     const ip = clientIp(headers, address);
     const origin = headers.origin;
     if (BANNED_IPS.has(ip)) return reject(ip, 'banned-ip', origin);
-    if (STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return reject(ip, 'origin', origin);
-    const owner = owners.get(String(aircraftId || ''));
+    if (!isTrusted(ip, headers) && STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return reject(ip, 'origin', origin);
+    const owner = aircraftId !== 'Unknown' && owners.get(String(aircraftId || ''));
     if (owner && owner.ip !== ip && Date.now() - owner.seen < ACTIVE_MS) return reject(ip, 'not-owner', origin);
     return true;
 }
