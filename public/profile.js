@@ -23,7 +23,7 @@ const ProfileApp = (() => {
     mapStats: document.getElementById('profileMapStats'),
     flightsList: document.getElementById('profileFlightsList'),
     navActions: document.getElementById('profileNavActions'),
-    featuredMedal:  document.getElementById('profileFeaturedMedal'),   // 新增
+    featuredMedal: document.getElementById('profileFeaturedMedal'),   // 新增
     medalInventory: document.getElementById('profileMedalInventory'),
   };
 
@@ -40,7 +40,7 @@ const ProfileApp = (() => {
     map: null,
     tileLayer: null,
     airportMarkers: [],
-    medals: [] 
+    medals: []
   };
 
   const DEFAULT_AVATAR = 'https://i.ibb.co/Tg6mDts/default-avatar.png';
@@ -788,81 +788,81 @@ const ProfileApp = (() => {
     }
   }
 
-function renderProfileHeatmap(flights) {
-  // 尋找你的 Heatmap 包裹容器（請確認你 HTML 中放網格的 div 的 id 或 class 叫什麼，這裡假設是 #profileHeatmapGrid）
-  const container = document.getElementById('profileHeatmapGrid') || document.querySelector('.profile-heatmap-wrap');
-  if (!container) return;
+  function renderProfileHeatmap(flights) {
+    // 尋找你的 Heatmap 包裹容器（請確認你 HTML 中放網格的 div 的 id 或 class 叫什麼，這裡假設是 #profileHeatmapGrid）
+    const container = document.getElementById('profileHeatmapGrid') || document.querySelector('.profile-heatmap-wrap');
+    if (!container) return;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  
-  // 計算起點：51週整 + 本週已過天數 = 總顯示天數，並對齊到最左側星期日
-  const msPerDay = 24 * 60 * 60 * 1000;
-  const totalDays = 51 * 7 + (today.getDay() + 1);
-  const startDate = new Date(today.getTime() - (totalDays - 1) * msPerDay);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-  // 統計每日飛行次數 key: "YYYY-MM-DD"
-  const dayCounts = {};
-  flights.forEach(f => {
-    if (!f.startTime) return;
-    const d = new Date(f.startTime);
-    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    dayCounts[key] = (dayCounts[key] || 0) + 1;
-  });
+    // 計算起點：51週整 + 本週已過天數 = 總顯示天數，並對齊到最左側星期日
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const totalDays = 51 * 7 + (today.getDay() + 1);
+    const startDate = new Date(today.getTime() - (totalDays - 1) * msPerDay);
 
-  const cellSize = 11;
-  const cellGap = 3;
-  const step = cellSize + cellGap;
-  const W = 52 * step + 35;
-  const H = 7 * step + 20;
+    // 統計每日飛行次數 key: "YYYY-MM-DD"
+    const dayCounts = {};
+    flights.forEach(f => {
+      if (!f.startTime) return;
+      const d = new Date(f.startTime);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      dayCounts[key] = (dayCounts[key] || 0) + 1;
+    });
 
-  let rectsHtml = '';
-  let monthLabels = [];
-  let lastMonth = -1;
+    const cellSize = 11;
+    const cellGap = 3;
+    const step = cellSize + cellGap;
+    const W = 52 * step + 35;
+    const H = 7 * step + 20;
 
-  // 星期標籤
-  const dayLabels = `
+    let rectsHtml = '';
+    let monthLabels = [];
+    let lastMonth = -1;
+
+    // 星期標籤
+    const dayLabels = `
     <text x="0" y="${20 + step * 1.75}" fill="#8b949e" font-size="9" font-family="sans-serif">Mon</text>
     <text x="0" y="${20 + step * 3.75}" fill="#8b949e" font-size="9" font-family="sans-serif">Wed</text>
     <text x="0" y="${20 + step * 5.75}" fill="#8b949e" font-size="9" font-family="sans-serif">Fri</text>
   `;
 
-  for (let col = 0; col < 52; col++) {
-    for (let row = 0; row < 7; row++) {
-      const dayOffset = (col * 7) + row;
-      if (dayOffset >= totalDays) continue;
+    for (let col = 0; col < 52; col++) {
+      for (let row = 0; row < 7; row++) {
+        const dayOffset = (col * 7) + row;
+        if (dayOffset >= totalDays) continue;
 
-      const currentDate = new Date(startDate.getTime() + dayOffset * msPerDay);
-      
-      // 每月初繪製月份標籤
-      if (row === 0 && currentDate.getMonth() !== lastMonth && col < 50) {
-        monthLabels.push(`<text x="${30 + col * step}" y="10" fill="#8b949e" font-size="9" font-family="sans-serif">${currentDate.toLocaleString('en', { month: 'short' })}</text>`);
-        lastMonth = currentDate.getMonth();
-      }
+        const currentDate = new Date(startDate.getTime() + dayOffset * msPerDay);
 
-      const key = `${currentDate.getFullYear()}-${String(currentDate.getMonth()+1).padStart(2,'0')}-${String(currentDate.getDate()).padStart(2,'0')}`;
-      const count = dayCounts[key] || 0;
+        // 每月初繪製月份標籤
+        if (row === 0 && currentDate.getMonth() !== lastMonth && col < 50) {
+          monthLabels.push(`<text x="${30 + col * step}" y="10" fill="#8b949e" font-size="9" font-family="sans-serif">${currentDate.toLocaleString('en', { month: 'short' })}</text>`);
+          lastMonth = currentDate.getMonth();
+        }
 
-      // 根據次數對齊你 HTML 內部的 GitHub 綠色色階
-      let fill = '#161b22'; // 0次 (GitHub 暗色空白格)
-      if (count === 1) fill = '#0e4429';       // 淺綠
-      else if (count === 2) fill = '#006d32';  // 中綠
-      else if (count === 3) fill = '#26a641';  // 亮綠
-      else if (count >= 4) fill = '#39d353';   // 最亮綠
+        const key = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(currentDate.getDate()).padStart(2, '0')}`;
+        const count = dayCounts[key] || 0;
 
-      const x = 30 + col * step;
-      const y = 15 + row * step;
-      const dateStr = currentDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        // 根據次數對齊你 HTML 內部的 GitHub 綠色色階
+        let fill = '#161b22'; // 0次 (GitHub 暗色空白格)
+        if (count === 1) fill = '#0e4429';       // 淺綠
+        else if (count === 2) fill = '#006d32';  // 中綠
+        else if (count === 3) fill = '#26a641';  // 亮綠
+        else if (count >= 4) fill = '#39d353';   // 最亮綠
 
-      rectsHtml += `
+        const x = 30 + col * step;
+        const y = 15 + row * step;
+        const dateStr = currentDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        rectsHtml += `
         <rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="2" fill="${fill}" class="heatmap-cell">
           <title>${count} flights on ${dateStr}</title>
         </rect>`;
+      }
     }
-  }
 
-  // 渲染進網格，加上橫向捲動防止手機破版
-  container.innerHTML = `
+    // 渲染進網格，加上橫向捲動防止手機破版
+    container.innerHTML = `
     <div style="overflow-x:auto; padding-bottom:8px; scrollbar-width:thin;">
       <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" style="min-width:${W}px;" xmlns="http://www.w3.org/2000/svg">
         ${dayLabels}
@@ -871,51 +871,51 @@ function renderProfileHeatmap(flights) {
       </svg>
     </div>
   `;
-}
-// ── 套用自訂的 Profile 設定 ───────────────────────────────────────────
-function applyCustomProfileSettings() {
-  // 假設你的系統能判斷這是否是「玩家看自己」的頁面
-  const isMyOwnProfile = true; 
+  }
+  // ── 套用自訂的 Profile 設定 ───────────────────────────────────────────
+  function applyCustomProfileSettings() {
+    // 假設你的系統能判斷這是否是「玩家看自己」的頁面
+    const isMyOwnProfile = true;
 
-  if (isMyOwnProfile) {
-    const savedAvatar = localStorage.getItem('cfg_avatar');
-    const savedBanner = localStorage.getItem('cfg_banner');
-    const savedAchievement = localStorage.getItem('cfg_featured_achievement');
+    if (isMyOwnProfile) {
+      const savedAvatar = localStorage.getItem('cfg_avatar');
+      const savedBanner = localStorage.getItem('cfg_banner');
+      const savedAchievement = localStorage.getItem('cfg_featured_achievement');
 
-    // 1. 套用自訂頭像 (尋找你的大頭貼 img 標籤)
-    if (savedAvatar) {
-      const avatarImg = document.getElementById('profileAvatar') || document.querySelector('.profile-avatar') || document.getElementById('pilotAvatar');
-      if (avatarImg) avatarImg.src = savedAvatar;
-    }
+      // 1. 套用自訂頭像 (尋找你的大頭貼 img 標籤)
+      if (savedAvatar) {
+        const avatarImg = document.getElementById('profileAvatar') || document.querySelector('.profile-avatar') || document.getElementById('pilotAvatar');
+        if (avatarImg) avatarImg.src = savedAvatar;
+      }
 
-    // 2. 套用自訂 Banner 橫幅背景
-    if (savedBanner) {
-      const bannerDiv = document.getElementById('profileBanner') || document.querySelector('.profile-banner') || document.querySelector('.profile-header');
-      if (bannerDiv) bannerDiv.style.background = savedBanner;
-    }
+      // 2. 套用自訂 Banner 橫幅背景
+      if (savedBanner) {
+        const bannerDiv = document.getElementById('profileBanner') || document.querySelector('.profile-banner') || document.querySelector('.profile-header');
+        if (bannerDiv) bannerDiv.style.background = savedBanner;
+      }
 
-    // 3. 渲染精選成就 Badge (放至名字下方)
-    if (savedAchievement && savedAchievement !== 'none') {
-      const nameContainer = document.getElementById('profileName') || document.querySelector('.profile-name') || document.querySelector('.profile-pilot-name');
-      if (nameContainer && !document.getElementById('featured-badge')) {
-        const badge = document.createElement('div');
-        badge.id = 'featured-badge';
-        badge.style = `
+      // 3. 渲染精選成就 Badge (放至名字下方)
+      if (savedAchievement && savedAchievement !== 'none') {
+        const nameContainer = document.getElementById('profileName') || document.querySelector('.profile-name') || document.querySelector('.profile-pilot-name');
+        if (nameContainer && !document.getElementById('featured-badge')) {
+          const badge = document.createElement('div');
+          badge.id = 'featured-badge';
+          badge.style = `
           display: inline-flex; align-items: center; 
           background: rgba(0, 207, 255, 0.15); border: 1px solid rgba(0, 207, 255, 0.3); 
           padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #00cfff; 
           margin-top: 6px; font-weight: 600; width: fit-content;
         `;
-        badge.innerText = savedAchievement;
-        nameContainer.after(badge);
+          badge.innerText = savedAchievement;
+          nameContainer.after(badge);
+        }
       }
     }
   }
-}
 
-// 在你獲取到飛行數據並渲染畫面的主邏輯中呼叫它們：
-// applyCustomProfileSettings();
-// renderProfileHeatmap(flightsData);
+  // 在你獲取到飛行數據並渲染畫面的主邏輯中呼叫它們：
+  // applyCustomProfileSettings();
+  // renderProfileHeatmap(flightsData);
   async function loadAirportsDatabase() {
     if (state.airports) return state.airports;
     const sources = [LOCAL_AIRPORTS_URL, REMOTE_AIRPORTS_URL];
@@ -1009,15 +1009,16 @@ function applyCustomProfileSettings() {
         worldCopyJump: true,
         zoomControl: false
       }).setView([20, 0], 2);
-const CARTO_API_KEY = 'cb1_2wz3_1_4744b07f84da5e0b912d77d7';
+      const CARTO_API_KEY = 'cb1_2wz3_1_4744b07f84da5e0b912d77d7';
 
-state.tileLayer = L.tileLayer(
-  `https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(CARTO_API_KEY)}`,
-  {
-    attribution: '&copy; CartoDB',
-    maxZoom: 20
-  }
-).addTo(state.map);
+      state.tileLayer = L.tileLayer(
+        `https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.{ext}`,
+        {
+          attribution: '&copy; Stadia Maps, &copy; OpenMapTiles &copy; OpenStreetMap contributors',
+          maxZoom: 20,
+          ext: 'png'
+        }
+      ).addTo(state.map);
     }
 
     state.airportMarkers.forEach(marker => state.map.removeLayer(marker));
@@ -1048,7 +1049,7 @@ state.tileLayer = L.tileLayer(
         iconAnchor: [7, 7],
         popupAnchor: [0, -8]
       });
-//
+      //
       airportMeta.forEach(apt => {
         const marker = L.marker([apt.lat, apt.lon], {
           icon: airportDotIcon,
