@@ -16,6 +16,7 @@ const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 const { Server: IOServer } = require('socket.io');
 const { appendAirlineSubmission } = require('./airline-submission-log');
+const { allowPosition, allowControl } = require('./ingest-guard');
 
 const app = express();
 const server = http.createServer(app);
@@ -1626,6 +1627,7 @@ io.on('connection', async (socket) => {
   });
 
   socket.on('position_update', async (p) => {
+    if (!allowPosition(p, socket.handshake.headers, socket.handshake.address, resolveAircraftId)) return;
     const id = resolveAircraftId(p);
     if (!id) return;
     clearPendingFlightFinalization(id);
@@ -1684,6 +1686,8 @@ io.on('connection', async (socket) => {
   });
 
   socket.on('flight_pause', (p) => {
+    const target = p?.aircraftId || p?.id || p?.callsign || socket.aircraftId;
+    if (!allowControl(target, socket.handshake.headers, socket.handshake.address)) return;
     handlePlayerPause(p, { source: 'Socket.IO', client: socket, aircraftId: socket.aircraftId });
   });
 
@@ -1774,7 +1778,7 @@ server.on('upgrade', (request, socket, head) => {
   }
 });
 
-wss.on('connection', (ws) => {
+wss.on('connection', (ws, request) => {
   clients.add(ws);
   ws.role = 'unknown';
   console.log('WebSocket connected. total clients:', clients.size);
@@ -1805,6 +1809,7 @@ wss.on('connection', (ws) => {
 
       if (msg.type === 'position_update' && msg.payload) {
         const p = msg.payload;
+        if (!allowPosition(p, request.headers, request.socket.remoteAddress, resolveAircraftId)) return;
         const id = resolveAircraftId(p);
         if (!id) return;
         clearPendingFlightFinalization(id);
@@ -1907,6 +1912,7 @@ wss.on('connection', (ws) => {
       }
 
       if (msg.type === 'flight_pause' && msg.payload) {
+        if (!allowControl(msg.payload.aircraftId || msg.payload.id || msg.payload.callsign || ws.aircraftId, request.headers, request.socket.remoteAddress)) return;
         handlePlayerPause(msg.payload, { source: 'WebSocket', client: ws, aircraftId: ws.aircraftId });
         return;
       }
@@ -1918,6 +1924,7 @@ wss.on('connection', (ws) => {
       }
 
       if (msg.type === 'disconnect' && msg.aircraftId) {
+        if (!allowControl(msg.aircraftId, request.headers, request.socket.remoteAddress)) return;
         scheduleFlightFinalization(msg.aircraftId, 'completed');
         return;
       }
@@ -2794,6 +2801,7 @@ app.get('/api/photos/user/:userId', async (req, res) => {
 // ============ Live Track Routes ============
 app.post('/api/report/position', async (req, res) => {
   try {
+    if (!allowPosition(req.body, req.headers, req.socket.remoteAddress, resolveAircraftId)) return res.status(403).json({ ok: false, error: 'rejected' });
     const payload = await handlePlayerPositionUpdate(req.body || {}, {
       source: 'HTTP',
       includeTrackPoint: true
@@ -2819,6 +2827,7 @@ app.post('/api/report/position', async (req, res) => {
 
 app.post('/api/report/landing', async (req, res) => {
   try {
+    if (!allowControl(req.body?.aircraftId || req.body?.id, req.headers, req.socket.remoteAddress)) return res.status(403).json({ ok: false, error: 'rejected' });
     const ok = await handleLandingReport(req.body || {}, {
       source: 'HTTP',
       aircraftId: req.body?.aircraftId || req.body?.id || null
@@ -2833,6 +2842,7 @@ app.post('/api/report/landing', async (req, res) => {
 
 app.post('/api/report/pause', async (req, res) => {
   try {
+    if (!allowControl(req.body?.aircraftId || req.body?.id || req.body?.callsign, req.headers, req.socket.remoteAddress)) return res.status(403).json({ ok: false, error: 'rejected' });
     const ok = handlePlayerPause(req.body || {}, { source: 'HTTP' });
     if (!ok) return res.status(400).json({ ok: false, error: 'aircraftId required' });
     res.json({ ok: true });
@@ -2844,6 +2854,7 @@ app.post('/api/report/pause', async (req, res) => {
 
 app.post('/api/report/disconnect', async (req, res) => {
   try {
+    if (!allowControl(req.body?.aircraftId || req.body?.id, req.headers, req.socket.remoteAddress)) return res.status(403).json({ ok: false, error: 'rejected' });
     const aircraftId = String(req.body?.aircraftId || req.body?.id || '').trim();
     if (!aircraftId) return res.status(400).json({ ok: false, error: 'aircraftId required' });
     scheduleFlightFinalization(aircraftId, 'completed');
