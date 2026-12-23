@@ -26,7 +26,8 @@
 
   <!-- 天氣按鈕 -->
   <div style="position:relative;">
-    <button id="wxBtn" onclick="togglePanel('wxPanel',this)" class="map-control-btn"><i data-lucide="cloud"></i></button>
+    <button id="wxBtn" onclick="togglePanel('wxPanel',this)" class="map-control-btn"><i
+        data-lucide="cloud"></i></button>
     <div id="wxPanel" class="rail-dropdown"
       style="display:none;background:rgba(10,15,25,0.55);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 8px;min-width:190px;box-shadow:0 4px 24px rgba(0,0,0,0.45);">
       <div
@@ -95,7 +96,13 @@
 
       <div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:0.8px;
                 padding:2px 8px 10px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:6px;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;margin-right:5px;" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Display Settings
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;margin-right:5px;" aria-hidden="true">
+          <path
+            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>Display Settings
       </div>
 
       <div class="settings-category">
@@ -311,7 +318,7 @@
   let currentBase;
 
   // ── SVG icon helper (replaces emoji) ──
-  const _SVG_PATHS = {"plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "clipboard": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "loader": "<path d=\"M21 12a9 9 0 1 1-6.22-8.56\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "chevron": "<path d=\"m6 9 6 6 6-6\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/>", "github": "<path d=\"M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4\"/><path d=\"M9 18c-4.51 2-5-2-7-2\"/>", "radio": "<path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"/><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"/><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"/>", "sliders": "<path d=\"M20 7h-9\"/><path d=\"M14 17H5\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>"};
+  const _SVG_PATHS = { "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21\"/>", "clipboard": "<rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4M12 16h4M8 11h.01M8 16h.01\"/>", "cloud": "<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>", "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/>", "loader": "<path d=\"M21 12a9 9 0 1 1-6.22-8.56\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "pin": "<path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "chevron": "<path d=\"m6 9 6 6 6-6\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "upload": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/>", "github": "<path d=\"M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4\"/><path d=\"M9 18c-4.51 2-5-2-7-2\"/>", "radio": "<path d=\"M4.9 19.1C1 15.2 1 8.8 4.9 4.9\"/><path d=\"M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5\"/><path d=\"M19.1 4.9C23 8.8 23 15.1 19.1 19\"/>", "sliders": "<path d=\"M20 7h-9\"/><path d=\"M14 17H5\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>", "log-out": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>" };
   function svgIcon(name, size = 16, style = '') {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;${style}" aria-hidden="true">${_SVG_PATHS[name] || ''}</svg>`;
   }
@@ -1296,39 +1303,215 @@
 
   <!-- 新增：側邊選單（黑白 / GitHub dark 風格） -->
   <style id="sideMenuMonoStyle">
-    #sideMenu { background:#0d1117 !important; border-right:1px solid #30363d; box-shadow:2px 0 12px rgba(0,0,0,.5) !important; color:#e6edf3; }
-    #sideMenu .sm-title { display:flex; align-items:center; gap:10px; margin:0 0 16px; padding-bottom:12px; font-size:18px; font-weight:700; color:#e6edf3; border-bottom:1px solid #30363d; }
-    #sideMenu .sm-card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:14px; margin-bottom:16px; }
-    #sideMenu .sm-muted { color:#8b949e; }
-    #sideMenu .sm-item { display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px; margin-top:10px; color:#e6edf3; text-decoration:none; font-size:14px; font-family:inherit; background:#161b22; border:1px solid #30363d; border-radius:8px; cursor:pointer; transition:background .15s, border-color .15s; box-sizing:border-box; text-align:left; }
-    #sideMenu .sm-item:hover { background:#21262d !important; border-color:#8b949e; }
-    #sideMenu .sm-item svg { width:18px; height:18px; flex-shrink:0; color:#8b949e; }
-    #sideMenu .sm-item.sm-plain { margin-top:0; }
-    #sideMenu .sm-sub { padding:8px 10px; margin-top:8px; font-size:13px; }
-    #sideMenu details > summary { list-style:none; }
-    #sideMenu details > summary::-webkit-details-marker { display:none; }
-    #sideMenu details > summary .sm-chev { margin-left:auto; transition:transform .2s; }
-    #sideMenu details[open] > summary .sm-chev { transform:rotate(180deg); }
-    #sideMenu .sm-btn { background:#e6edf3; color:#0d1117; border:1px solid #e6edf3; border-radius:6px; padding:7px 12px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; }
-    #sideMenu .sm-btn:hover { background:#fff; }
-    #sideMenu .sm-btn-ghost { background:transparent; color:#e6edf3; border:1px solid #30363d; text-align:center; text-decoration:none; font-size:13px; padding:7px; border-radius:6px; display:block; }
-    #sideMenu .sm-btn-ghost:hover { background:#21262d; border-color:#8b949e; }
-    #sideMenu .sm-input { flex:1; min-width:0; background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:7px 10px; color:#e6edf3; font-size:13px; outline:none; }
-    #sideMenu .sm-input:focus { border-color:#8b949e; }
-    #sideMenu .sm-gray { filter:grayscale(1) brightness(2); }
-    #sideMenu .sm-btn .sm-gray { filter:grayscale(1) brightness(0); }
-    #sideMenu .switch .slider { background:#30363d !important; }
-    #sideMenu .switch input:checked + .slider { background:#e6edf3 !important; }
-    #sideMenu .switch .slider:before { background:#8b949e !important; }
-    #sideMenu .switch input:checked + .slider:before { background:#0d1117 !important; }
+    #sideMenu {
+      background: #0d1117 !important;
+      border-right: 1px solid #30363d;
+      box-shadow: 2px 0 12px rgba(0, 0, 0, .5) !important;
+      color: #e6edf3;
+    }
+
+    #sideMenu .sm-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #e6edf3;
+      border-bottom: 1px solid #30363d;
+    }
+
+    #sideMenu .sm-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    #sideMenu .sm-muted {
+      color: #8b949e;
+    }
+
+    #sideMenu .sm-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      margin-top: 10px;
+      color: #e6edf3;
+      text-decoration: none;
+      font-size: 14px;
+      font-family: inherit;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    #sideMenu .sm-item:hover {
+      background: #21262d !important;
+      border-color: #8b949e;
+    }
+
+    #sideMenu .sm-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #8b949e;
+    }
+
+    #sideMenu .sm-item.sm-plain {
+      margin-top: 0;
+    }
+
+    #sideMenu .sm-sub {
+      padding: 8px 10px;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    #sideMenu details>summary {
+      list-style: none;
+    }
+
+    #sideMenu details>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #sideMenu details>summary .sm-chev {
+      margin-left: auto;
+      transition: transform .2s;
+    }
+
+    #sideMenu details[open]>summary .sm-chev {
+      transform: rotate(180deg);
+    }
+
+    #sideMenu .sm-btn {
+      background: #e6edf3;
+      color: #0d1117;
+      border: 1px solid #e6edf3;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    #sideMenu .sm-btn:hover {
+      background: #fff;
+    }
+
+    #sideMenu .sm-btn-ghost {
+      background: transparent;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    #sideMenu .sm-btn-ghost:hover {
+      background: #21262d;
+      border-color: #8b949e;
+    }
+
+    #sideMenu .sm-input {
+      flex: 1;
+      min-width: 0;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: #e6edf3;
+      font-size: 13px;
+      outline: none;
+    }
+
+    #sideMenu .sm-input:focus {
+      border-color: #8b949e;
+    }
+
+    #sideMenu .sm-gray {
+      filter: grayscale(1) brightness(2);
+    }
+
+    #sideMenu .sm-btn .sm-gray {
+      filter: grayscale(1) brightness(0);
+    }
+
+    #sideMenu .switch .slider {
+      background: #30363d !important;
+    }
+
+    #sideMenu .switch input:checked+.slider {
+      background: #e6edf3 !important;
+    }
+
+    #sideMenu .switch .slider:before {
+      background: #8b949e !important;
+    }
+
+    #sideMenu .switch input:checked+.slider:before {
+      background: #0d1117 !important;
+    }
+
     /* METAR（原本是右側 sidebar，現在放在選單裡） */
-    #sideMenu #metarWidget { position:static !important; transform:none !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important; width:auto !important; max-width:none !important; height:auto !important; max-height:none !important; opacity:1 !important; visibility:visible !important; display:block !important; background:#161b22 !important; border:1px solid #30363d !important; border-radius:8px !important; box-shadow:none !important; backdrop-filter:none !important; margin:8px 0 0 !important; padding:12px !important; color:#e6edf3 !important; pointer-events:auto !important; }
-    #sideMenu #metarWidget img, #sideMenu #metarWidget svg image { filter:grayscale(1); }
+    #sideMenu #metarWidget {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      bottom: auto !important;
+      width: auto !important;
+      max-width: none !important;
+      height: auto !important;
+      max-height: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      display: block !important;
+      background: #161b22 !important;
+      border: 1px solid #30363d !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      margin: 8px 0 0 !important;
+      padding: 12px !important;
+      color: #e6edf3 !important;
+      pointer-events: auto !important;
+    }
+
+    #sideMenu #metarWidget img,
+    #sideMenu #metarWidget svg image {
+      filter: grayscale(1);
+    }
   </style>
   <div id="sideMenu" style="position: fixed; top: 0; left: -300px; width: 280px; height: 100vh;
      z-index: 99999; transition: left 0.3s ease; overflow-y: auto; padding: 20px; box-sizing: border-box;">
 
-    <h3 class="sm-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings</h3>
+    <h3 class="sm-title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+        <path
+          d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>Settings</h3>
 
     <!-- Discord 登入區塊 -->
     <div id="discordUserBlock" class="sm-card">
@@ -1337,7 +1520,9 @@
         <div class="sm-muted" style="font-size: 13px; margin-bottom: 10px;">Login to track your flights &amp; link your
           callsign.</div>
         <a href="/auth/discord" class="sm-btn" style="padding:10px 14px; font-size:14px;">
-          <img class="sm-gray" src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d7f4ef6498ac018f2c55_Symbol.svg" style="width:20px;height:20px;" alt="Discord">
+          <img class="sm-gray"
+            src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d7f4ef6498ac018f2c55_Symbol.svg"
+            style="width:20px;height:20px;" alt="Discord">
           Login with Discord
         </a>
       </div>
@@ -1352,8 +1537,16 @@
           </div>
         </div>
 
-        <div class="sm-item" onclick="window.location.href='/profile.html?edit=true'" style="margin-top:0; margin-bottom: 14px;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+        <div class="sm-item" onclick="window.location.href='/profile.html?edit=true'"
+          style="margin-top:0; margin-bottom: 14px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+            <path d="M20 7h-9" />
+            <path d="M14 17H5" />
+            <circle cx="17" cy="17" r="3" />
+            <circle cx="7" cy="7" r="3" />
+          </svg>
           <span style="font-size:14px;">Profile Settings</span>
         </div>
 
@@ -1372,8 +1565,14 @@
     <!-- Photo Map 開關 -->
     <div class="sm-card" style="padding:15px;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
-        <label style="color: #e6edf3; font-size: 14px; cursor: pointer; display:flex; align-items:center; gap:10px;" for="photoMapSwitch">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;color:#8b949e;" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Photo Map
+        <label style="color: #e6edf3; font-size: 14px; cursor: pointer; display:flex; align-items:center; gap:10px;"
+          for="photoMapSwitch">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;vertical-align:-0.15em;color:#8b949e;" aria-hidden="true">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>Photo Map
         </label>
         <label class="switch">
           <input type="checkbox" id="photoMapSwitch">
@@ -1385,9 +1584,17 @@
     <!-- METAR（從右側 sidebar 移到這裡） -->
     <details id="metarMenu">
       <summary class="sm-item" style="margin-top:0;">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+        </svg>
         <span>METAR <span id="metarMenuIcao" class="sm-muted"></span></span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sm-chev" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sm-chev"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </summary>
       <div id="metarWidget"></div>
     </details>
@@ -1403,44 +1610,89 @@
       </a>
 
       <a href="https://discord.gg/YKfdMHPC2Y" target="_blank" class="sm-item">
-        <img class="sm-gray" src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d7f4ef6498ac018f2c55_Symbol.svg"
+        <img class="sm-gray"
+          src="https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/66e3d7f4ef6498ac018f2c55_Symbol.svg"
           alt="Discord" style="width: 24px; height: 24px;">
         <span>Join Discord</span>
       </a>
 
       <a href="airline.html" class="sm-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <path
+            d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z" />
+        </svg>
         <span>Apply for Your Airline</span>
       </a>
 
       <a href="/atc" class="sm-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9" />
+          <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5" />
+          <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19" />
+        </svg>
         <span>ATC Panel</span>
       </a>
 
       <!-- Jet Photos 摺疊選單 -->
       <details style="margin-top: 10px;">
         <summary class="sm-item" style="margin-top:0;">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
           <span>Jet Photos</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sm-chev" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sm-chev"
+            style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </summary>
         <a href="/upload.html" class="sm-item sm-sub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m17 8-5-5-5 5" />
+            <path d="M12 3v12" />
+          </svg>
           <span>Upload Jet Photos</span>
         </a>
         <a href="/gallery.html" class="sm-item sm-sub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21" />
+          </svg>
           <span>Visit Our Gallery</span>
         </a>
       </details>
 
       <a href="/history.html" class="sm-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <rect x="8" y="2" width="8" height="4" rx="1" />
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+          <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01" />
+        </svg>
         <span>Search History</span>
       </a>
       <button id="openReplayBtn" type="button" class="sm-item">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </svg>
         <span style="font-weight:600;">Replay</span>
       </button>
     </div>
@@ -1527,7 +1779,13 @@
      FR24-Style Flight List Panel
 ═══════════════════════════════════════════════ -->
 
-  <div id="flightListOpenBtn" onclick="openFlightPanel()" title="Show flight list"><svg xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z"/></svg></div>
+  <div id="flightListOpenBtn" onclick="openFlightPanel()" title="Show flight list"><svg
+      xmlns="http://www.w3.org/2000/svg" width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+      <path
+        d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.2.2c-.3.4-.2 1 .2 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.9.5 1.3.2l.2-.1c.4-.2.6-.6.5-1.1z" />
+    </svg></div>
 
   <div id="flightListPanel">
     <div id="flpHeader">
@@ -1587,7 +1845,7 @@
       _histPage = page;
       const body = document.getElementById("flpBody");
       if (!body) return;
-      body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon" style="font-size:24px">${svgIcon('loader',24)}</div>Loading...</div>`;
+      body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon" style="font-size:24px">${svgIcon('loader', 24)}</div>Loading...</div>`;
 
       try {
         // 如果已登入，預設顯示自己的紀錄
@@ -1600,7 +1858,7 @@
         _histTotal = data.total || 0;
         renderHistoryTab(data.flights || [], page, _histTotal);
       } catch (e) {
-        body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon">${svgIcon('alert',24)}</div>Failed to load</div>`;
+        body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon">${svgIcon('alert', 24)}</div>Failed to load</div>`;
       }
     }
 
@@ -1609,7 +1867,7 @@
       const pages = Math.ceil(total / _HIST_LIMIT);
 
       if (!flights.length) {
-        body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon">${svgIcon('clipboard',24)}</div>No history yet</div>`;
+        body.innerHTML = `<div class="fl-empty"><div class="fl-empty-icon">${svgIcon('clipboard', 24)}</div>No history yet</div>`;
         return;
       }
 
@@ -1621,8 +1879,8 @@
         const arr = (f.arrival || "—").substring(0, 4);
         const logoUrl = (typeof getAirlineLogo === "function") ? getAirlineLogo(f.callsign, f.flightNo) : null;
         const logoHtml = logoUrl
-          ? `<img src="${logoUrl}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="fl-logo-fb" style="display:none">${svgIcon('clipboard',16)}</span>`
-          : `<span class="fl-logo-fb">${svgIcon('clipboard',16)}</span>`;
+          ? `<img src="${logoUrl}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="fl-logo-fb" style="display:none">${svgIcon('clipboard', 16)}</span>`
+          : `<span class="fl-logo-fb">${svgIcon('clipboard', 16)}</span>`;
         const statusColor = f.status === "aborted" ? "#f87171" : "#00ff85";
         return `
       <div class="fl-item" style="cursor:default; opacity:${f.status === 'aborted' ? '0.65' : '1'}">
@@ -1724,7 +1982,7 @@
       // 空狀態
       if (items.length === 0) {
         body.innerHTML = `<div class="fl-empty">
-      <div class="fl-empty-icon">${svgIcon('plane',24)}</div>
+      <div class="fl-empty-icon">${svgIcon('plane', 24)}</div>
       ${flCurrentTab === "live" ? "No live flights right now" : "No recent flights"}
     </div>`;
         return;
@@ -1846,7 +2104,14 @@
   <!-- Search Box -->
   <div id="searchBox" style="position: fixed; top: 76px; left: 72px; z-index: 9999; width: 260px;">
     <div style="position: relative;">
-      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;display:flex;pointer-events:none;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <span
+        style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;display:flex;pointer-events:none;"><svg
+          xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          style="flex-shrink:0;vertical-align:-0.15em;" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg></span>
       <input type="text" id="searchInput" placeholder="Search flight or airport..." style="width: 100%; padding: 12px 45px 12px 40px; font-size: 14px; border: none; border-radius: 8px; 
                   background: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 12px rgba(0,0,0,0.2); 
                   outline: none; font-family: 'Inter', sans-serif;">
@@ -2492,7 +2757,7 @@
       <img src="${p.thumb}" alt="${p.caption || ''}" loading="lazy" onclick="window.open('${p.thumb}', '_blank')">
       <div class="caption">
         <strong>${p.caption || 'Untitled'}</strong><br>
-        <small>${svgIcon('camera',12)} ${p.photographer || 'Anonymous'}</small>
+        <small>${svgIcon('camera', 12)} ${p.photographer || 'Anonymous'}</small>
       </div>
 `;
           panel.appendChild(item);
@@ -3225,8 +3490,17 @@
       if (atcMode) {
         // 切換至深色底圖
         prevTileLayer = currentBase;
-        //建議換成 CartoDB Dark Matter：
-        const darkTile = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© CartoDB' });
+
+        const darkTile = L.tileLayer(
+          'https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.{ext}',
+          {
+            minZoom: 0,
+            maxZoom: 20,
+            attribution: '&copy; Stadia Maps, &copy; OpenMapTiles &copy; OpenStreetMap contributors',
+            ext: 'png'
+          }
+        );
+
         switchBase(darkTile, null);
 
         startRadarOverlay();
@@ -3282,7 +3556,7 @@
       if (!marker) return;
       if (enable) {
         const d = obj.data;
-        const squawk = d.squawk === '7700' ? `${svgIcon('alert',11)} SQK 7700` : '';
+        const squawk = d.squawk === '7700' ? `${svgIcon('alert', 11)} SQK 7700` : '';
         const labelHtml = `
       <span style="font-weight:700;font-size:11px;">${d.callsign || 'UNK'}</span><br>
       <span style="font-size:10px;">${d.type || '??'} · ${formatAltitude(d.alt || 0)} · ${formatSpeedWithUnit(d.speed, d)}</span>
@@ -3896,7 +4170,7 @@
           nextWaypointMarker = L.marker([Number(nextWp.lat), Number(nextWp.lon)], {
             icon: nextWpIcon, pane: 'waypointPane', zIndexOffset: 1000
           }).addTo(map);
-          nextWaypointMarker.bindTooltip(`${svgIcon('target',12)} NEXT: ${data.nextWaypoint}`, {
+          nextWaypointMarker.bindTooltip(`${svgIcon('target', 12)} NEXT: ${data.nextWaypoint}`, {
             permanent: true, direction: 'top', className: 'waypoint-tooltip', offset: [0, -16]
           });
         }
@@ -4386,8 +4660,8 @@
         ${airlineLogoUrl
           ? `<img src="${airlineLogoUrl}" style="width:38px;height:38px;object-fit:contain;"
                   onerror="this.style.display='none';this.nextSibling.style.display='block';">
-             <span style="display:none;color:#4a6070;">${svgIcon('plane',22)}</span>`
-          : `<span style="color:#4a6070;display:flex;">${svgIcon('plane',22)}</span>`}
+             <span style="display:none;color:#4a6070;">${svgIcon('plane', 22)}</span>`
+          : `<span style="color:#4a6070;display:flex;">${svgIcon('plane', 22)}</span>`}
       </div>
 
       <!-- Title block -->
@@ -4403,7 +4677,7 @@
               font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;
               border:1px solid rgba(59,130,246,0.3);">${escapeHtml(data.type)}</span>` : ''}
           ${isEmergency ? `<span style="background:#d32f2f;color:#fff;
-              font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;">${svgIcon('alert',11)} 7700</span>` : ''}
+              font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;">${svgIcon('alert', 11)} 7700</span>` : ''}
         </div>
         <div style="font-size:12px;color:#8a9db0;margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
           ${airlineFlag ? `<span style="font-size:14px;">${airlineFlag}</span>` : ''}
@@ -4430,7 +4704,7 @@
 
   ${isEmergency ? `<div style="background:#d32f2f;color:#fff;padding:10px 16px;
       text-align:center;font-weight:700;font-size:13px;letter-spacing:0.3px;">
-      ${svgIcon('alert',15)} EMERGENCY — SQUAWK 7700</div>` : ''}
+      ${svgIcon('alert', 15)} EMERGENCY — SQUAWK 7700</div>` : ''}
 
   <!-- ② Hero Photo -->
   ${photosHtml}
@@ -4537,7 +4811,7 @@
              padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
              cursor:pointer;color:#3b82f6;font-size:13px;font-weight:600;">
       <span style="display:flex;align-items:center;gap:6px;">
-        ${svgIcon('plane',14)} More ${escapeHtml(data.flightNo || data.callsign || '')} information
+        ${svgIcon('plane', 14)} More ${escapeHtml(data.flightNo || data.callsign || '')} information
       </span>
       <span id="expandIcon" style="font-size:12px;color:#aaa;">▼</span>
     </button>
@@ -5057,7 +5331,7 @@
       if (map && map.doubleClickZoom) map.doubleClickZoom.disable();
       if (map && map.keyboard) map.keyboard.disable();
       content.innerHTML = `<div style="padding:60px 0;text-align:center;color:#4a6070;font-size:14px;">
-        <div style="margin-bottom:12px;display:flex;justify-content:center;">${svgIcon('plane',28)}</div>Loading profile…</div>`;
+        <div style="margin-bottom:12px;display:flex;justify-content:center;">${svgIcon('plane', 28)}</div>Loading profile…</div>`;
 
       // Fetch user
       const user = await fetchUserByGeofsId(userId);
@@ -5133,7 +5407,7 @@
       content.innerHTML = `
         <!-- ① Banner -->
         <div style="height:110px;background:${escapeHtml(banner)};border-radius:20px 20px 0 0;position:relative;flex-shrink:0;">
-          ${isOwnProfile ? `<button title="Profile Settings" style="all:unset;position:absolute;bottom:10px;right:12px;cursor:pointer;background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ccc;">${svgIcon('settings',15)}</button>` : ''}
+          ${isOwnProfile ? `<button title="Profile Settings" style="all:unset;position:absolute;bottom:10px;right:12px;cursor:pointer;background:rgba(0,0,0,0.35);backdrop-filter:blur(6px);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ccc;">${svgIcon('settings', 15)}</button>` : ''}
         </div>
 
         <!-- ② Avatar + Identity -->
@@ -5279,8 +5553,8 @@
         <div class="photo-popup">
           <img src="${photo.thumb}" alt="${escapeHtml(photo.caption)}" onclick="window.open('${photo.file}', '_blank')">
           <h3>${escapeHtml(photo.caption)}</h3>
-          <div class="info">${svgIcon('camera',13)} ${escapeHtml(photo.photographer)}</div>
-          <div class="info">${svgIcon('calendar',13)} ${new Date(photo.createdAt).toLocaleDateString('en-US')}</div>
+          <div class="info">${svgIcon('camera', 13)} ${escapeHtml(photo.photographer)}</div>
+          <div class="info">${svgIcon('calendar', 13)} ${new Date(photo.createdAt).toLocaleDateString('en-US')}</div>
           ${photo.tags && photo.tags.length > 0 ? `
             <div class="tags">
               ${photo.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}
@@ -6122,7 +6396,7 @@
         <div class="search-result-item" onclick="selectFlight('${result.id}')" 
              style="padding: 12px 16px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s;">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="color:#333;display:flex;">${svgIcon('plane',24)}</div>
+            <div style="color:#333;display:flex;">${svgIcon('plane', 24)}</div>
             <div style="flex: 1;">
               <div style="font-weight: 600; font-size: 15px; color: #000;">
                 ${escapeHtml(data.callsign || 'UNKNOWN')}
@@ -6147,7 +6421,7 @@
         <div class="search-result-item" onclick="selectAirport(${apt.latitude_deg}, ${apt.longitude_deg}, '${escapeHtml(apt.ident)}', '${escapeHtml(apt.name).replace(/'/g, "\\'")}')"
              style="padding: 12px 16px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s;">
           <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="color:#333;display:flex;">${svgIcon('plane',24)}</div>
+            <div style="color:#333;display:flex;">${svgIcon('plane', 24)}</div>
             <div style="flex: 1;">
               <div style="font-weight: 600; font-size: 15px; color: #000;">
                 ${escapeHtml(apt.ident)}
@@ -6281,7 +6555,7 @@
           ${escapeHtml(name)}
         </div>
         <div style="font-size: 11px; color: #999; margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee;">
-          ${svgIcon('pin',12)} ${lat.toFixed(4)}°, ${lon.toFixed(4)}°
+          ${svgIcon('pin', 12)} ${lat.toFixed(4)}°, ${lon.toFixed(4)}°
         </div>
       </div>
     `)
