@@ -15,7 +15,6 @@ const MAX_TOTAL_AIRCRAFT = Number(process.env.MAX_TOTAL_AIRCRAFT) || 200;
 const ALLOWED_IPS = list(process.env.INGEST_ALLOWED_IPS);
 const TRUSTED_ORIGINS = list(process.env.INGEST_TRUSTED_ORIGINS);
 const API_KEYS = list(process.env.INGEST_API_KEYS);
-const TRUSTED_MAX_AIRCRAFT = Number(process.env.TRUSTED_MAX_AIRCRAFT) || 50;
 const ACTIVE_MS = 30 * 1000;
 
 const owners = new Map();  // aircraftId -> { ip, seen }
@@ -55,9 +54,17 @@ function allowPosition(p, headers, address, resolveId) {
     if (!trusted && STRICT_ORIGIN && !originOk(origin)) return no('origin');
 
     const now = Date.now();
+    // 白名單：不套用任何限制（只保留封鎖名單），仍登記擁有者防止被別人覆蓋
+    if (trusted) {
+        const tid = p && resolveId(p);
+        if (!tid) return no('no-id');
+        owners.set(tid, { ip, seen: now, trusted });
+        return true;
+    }
+
     let rate = rates.get(ip);
     if (!rate || now - rate.start >= 1000) rates.set(ip, rate = { start: now, count: 0 });
-    if (++rate.count > (trusted ? TRUSTED_MAX_AIRCRAFT * 2 : MAX_MSGS_PER_SEC)) return no('rate');
+    if (++rate.count > MAX_MSGS_PER_SEC) return no('rate');
 
     if (!p || typeof p !== 'object') return no('payload');
     if (!inRange(p.lat, -90, 90) || !inRange(p.lon, -180, 180)) return no('position');
@@ -66,7 +73,7 @@ function allowPosition(p, headers, address, resolveId) {
 
     const userId = String(p.userId || '');
     if (userId && !/^\d{1,12}$/.test(userId)) return no('userId');
-    if (!trusted && REQUIRE_USER_ID && !userId) return no('no-userId');
+    if (REQUIRE_USER_ID && !userId) return no('no-userId');
     if (BANNED_USER_IDS.has(userId)) return no('banned-user');
 
     const limits = { id: 64, callsign: 16, type: 64, flightNo: 16, departure: 8, arrival: 8, takeoffTime: 32, squawk: 4, playerId: 64 };
@@ -85,16 +92,16 @@ function allowPosition(p, headers, address, resolveId) {
     for (const [otherId, o] of owners) {
         if (otherId !== id && o.ip === ip && now - o.seen < ACTIVE_MS) active++;
     }
-    if (active >= (trusted ? TRUSTED_MAX_AIRCRAFT : MAX_AIRCRAFT_PER_IP)) return no('too-many-aircraft');
+    if (active >= MAX_AIRCRAFT_PER_IP) return no('too-many-aircraft');
 
     // 全站上限：只擋新飛機，已在線上的不受影響
-    if (!trusted && (!owner || now - owner.seen >= ACTIVE_MS)) {
+    if (!owner || now - owner.seen >= ACTIVE_MS) {
         let total = 0;
         for (const o of owners.values()) if (!o.trusted && now - o.seen < ACTIVE_MS) total++;
         if (total >= MAX_TOTAL_AIRCRAFT) return no('server-full');
     }
 
-    owners.set(id, { ip, seen: now, trusted });
+    owners.set(id, { ip, seen: now });
     return true;
 }
 
