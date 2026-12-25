@@ -2,6 +2,9 @@
 const list = (v) => new Set(String(v || '').split(',').map(s => s.trim()).filter(Boolean));
 
 const ALLOWED_ORIGINS = list(process.env.INGEST_ALLOWED_ORIGINS || 'https://www.geo-fs.com,https://geo-fs.com');
+// geo-fs.com 與所有子網域（含舊版 3.geo-fs.com）
+const GEOFS_ORIGIN = /^https:\/\/([a-z0-9-]+\.)?geo-fs\.com$/;
+const originOk = (o) => GEOFS_ORIGIN.test(o || '') || ALLOWED_ORIGINS.has(o);
 const STRICT_ORIGIN = process.env.INGEST_STRICT_ORIGIN !== 'false';
 const REQUIRE_USER_ID = process.env.INGEST_REQUIRE_USER_ID === 'true';
 const BANNED_IPS = list(process.env.BANNED_IPS);
@@ -10,6 +13,7 @@ const MAX_AIRCRAFT_PER_IP = Number(process.env.MAX_AIRCRAFT_PER_IP) || 3;
 const MAX_MSGS_PER_SEC = Number(process.env.MAX_MSGS_PER_SEC) || 15;
 const MAX_TOTAL_AIRCRAFT = Number(process.env.MAX_TOTAL_AIRCRAFT) || 200;
 const ALLOWED_IPS = list(process.env.INGEST_ALLOWED_IPS);
+const TRUSTED_ORIGINS = list(process.env.INGEST_TRUSTED_ORIGINS);
 const API_KEYS = list(process.env.INGEST_API_KEYS);
 const TRUSTED_MAX_AIRCRAFT = Number(process.env.TRUSTED_MAX_AIRCRAFT) || 50;
 const ACTIVE_MS = 30 * 1000;
@@ -24,9 +28,9 @@ function clientIp(headers, fallback) {
     return String(headers['x-real-ip'] || fwd || fallback || 'unknown');
 }
 
-// 白名單：指定 IP，或帶 X-Ingest-Key header
+// 白名單：指定網域、IP，或帶 X-Ingest-Key header
 const isTrusted = (ip, headers) =>
-    ALLOWED_IPS.has(ip) || API_KEYS.has(String(headers['x-ingest-key'] || ''));
+    ALLOWED_IPS.has(ip) || TRUSTED_ORIGINS.has(headers.origin) || API_KEYS.has(String(headers['x-ingest-key'] || ''));
 
 function reject(ip, reason, origin) {
     const key = ip + reason;
@@ -48,7 +52,7 @@ function allowPosition(p, headers, address, resolveId) {
     const trusted = isTrusted(ip, headers);
 
     if (BANNED_IPS.has(ip)) return no('banned-ip');
-    if (!trusted && STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return no('origin');
+    if (!trusted && STRICT_ORIGIN && !originOk(origin)) return no('origin');
 
     const now = Date.now();
     let rate = rates.get(ip);
@@ -99,7 +103,7 @@ function allowControl(aircraftId, headers, address) {
     const ip = clientIp(headers, address);
     const origin = headers.origin;
     if (BANNED_IPS.has(ip)) return reject(ip, 'banned-ip', origin);
-    if (!isTrusted(ip, headers) && STRICT_ORIGIN && !ALLOWED_ORIGINS.has(origin)) return reject(ip, 'origin', origin);
+    if (!isTrusted(ip, headers) && STRICT_ORIGIN && !originOk(origin)) return reject(ip, 'origin', origin);
     const owner = aircraftId !== 'Unknown' && owners.get(String(aircraftId || ''));
     if (owner && owner.ip !== ip && Date.now() - owner.seen < ACTIVE_MS) return reject(ip, 'not-owner', origin);
     return true;
@@ -112,4 +116,4 @@ setInterval(() => {
     for (const [k, v] of lastLog) if (v < cutoff) lastLog.delete(k);
 }, 60000).unref();
 
-module.exports = { allowPosition, allowControl };
+module.exports = { allowPosition, allowControl, TRUSTED_ORIGINS, GEOFS_ORIGIN };

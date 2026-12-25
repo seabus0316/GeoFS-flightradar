@@ -16,7 +16,7 @@ const cookieParser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 const { Server: IOServer } = require('socket.io');
 const { appendAirlineSubmission } = require('./airline-submission-log');
-const { allowPosition, allowControl } = require('./ingest-guard');
+const { allowPosition, allowControl, TRUSTED_ORIGINS, GEOFS_ORIGIN } = require('./ingest-guard');
 
 const app = express();
 const server = http.createServer(app);
@@ -239,7 +239,7 @@ app.use((req, res, next) => {
 });
 app.use((req, res, next) => {
   const origin = req.headers.origin;
-  if (origin === 'https://www.geo-fs.com' || origin === 'https://geo-fs.com') {
+  if (GEOFS_ORIGIN.test(origin || '') || TRUSTED_ORIGINS.has(origin)) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
   }
@@ -1582,7 +1582,7 @@ async function handleLandingReport(p, context = {}) {
 // ============ Socket.IO ============
 const io = new IOServer(server, {
   cors: {
-    origin: ['https://www.geo-fs.com', 'https://geo-fs.com'],
+    origin: [GEOFS_ORIGIN, ...TRUSTED_ORIGINS],
     methods: ['GET', 'POST'],
     credentials: true
   },
